@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — AI Career Copilot{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+
+  {# Left pitch column #}
+  <div class="auth-pitch">
+    <h1>Your resume,<br>checked line by line.</h1>
+    <p>Every skill is tied to proof, and your contact details never reach the AI.</p>
+    <ul class="auth-pitch-features">
+      <li>Instant match score against any job role</li>
+      <li>Evidence-backed skill verification</li>
+      <li>AI-powered rewrite suggestions</li>
+      <li>Your data, under your control</li>
+    </ul>
+  </div>
+
+  {# Right form column #}
+  <div class="auth-panel glass">
+    <h2>Create account</h2>
+    <p class="auth-sub">Start your AI career journey</p>
+
+    {% if error %}
+    <p class="form-error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="email" name="email" placeholder="Email address" required autocomplete="email">
+      <input type="password" name="password" placeholder="Create a password (6+ chars)" required autocomplete="new-password">
+      <button type="submit" class="btn">Create account</button>
+    </form>
+
+    <p class="switch-auth">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+SANJAY PILLAI
+Kochi, Kerala | sanjay.pillai.tech@example.com | +91 94470 33218
+GitHub: github.com/sanjaypillai-tech
+
+SKILLS
+Python, Java, C++, JavaScript, React, Node.js, Express, Django, Flask, MongoDB, PostgreSQL, MySQL, Redis, Docker, Kubernetes, AWS, Azure, Git, Jenkins, Terraform, Machine Learning, TensorFlow, Data Analysis, Tableau
+
+EDUCATION
+B.Tech Computer Science, 2021 - 2025
+
+CERTIFICATIONS
+Various online courses completed.

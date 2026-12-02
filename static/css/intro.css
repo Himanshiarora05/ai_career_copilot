@@ -1,0 +1,102 @@
+/* AI Career Copilot — First-Load Video Intro */
+#intro { display: none; }
+html.intro-on { overflow: hidden !important; }
+html.intro-on #intro {
+  display: flex; position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+  z-index: 9999; background: #02040A; overflow: hidden; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  animation: introSafetyFade 0.7s ease 7.5s forwards;
+}
+#intro.intro-fade-out { opacity: 0; transition: opacity 0.7s ease; pointer-events: none; }
+@keyframes introSafetyFade { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+.intro-galaxy {
+  position: absolute; inset: -6%; width: 112%; height: 112%;
+  background: url('../img/galaxy.jpg') center / cover no-repeat;
+  pointer-events: none; z-index: 0; transform: scale(1.05);
+  animation: introGalaxyDrift 24s ease-in-out infinite alternate;
+}
+@keyframes introGalaxyDrift {
+  0% { transform: scale(1.05) translate(-1%, -1%); }
+  100% { transform: scale(1.15) translate(1%, 1.5%); }
+}
+
+#intro-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+.intro-nebula {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 90vmin; height: 90vmin; border-radius: 50%; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, rgba(30, 100, 255, 0.38) 0%, rgba(30, 100, 255, 0.15) 36%, transparent 70%);
+  animation: introNebulaPulse 5s ease-in-out infinite alternate;
+}
+@keyframes introNebulaPulse {
+  0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.95); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.intro-vignette {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(2, 4, 10, 0.85) 100%);
+}
+
+.intro-video-wrap {
+  position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;
+  width: min(80vmin, 60vh, 720px); height: min(80vmin, 60vh, 720px); aspect-ratio: 1 / 1; pointer-events: none;
+  mix-blend-mode: screen;
+  animation: introVideoEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes introVideoEntrance {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+#intro-video {
+  width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: contain; mix-blend-mode: screen;
+  border: none; box-shadow: none; border-radius: 0; background: transparent; display: block; pointer-events: none;
+}
+
+.intro-text {
+  position: absolute; bottom: 5vh; left: 0; width: 100%; text-align: center;
+  z-index: 3; pointer-events: none; padding: 0 1.25rem; box-sizing: border-box;
+}
+
+.intro-title {
+  font-family: var(--font-heading, 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif);
+  font-weight: 800; font-size: clamp(1.8rem, 5vw, 3.2rem); letter-spacing: -0.03em; color: #fff;
+  text-shadow: 0 0 32px rgba(38, 103, 255, 0.65), 0 0 14px rgba(79, 142, 247, 0.4);
+  margin: 0 0 0.35rem; line-height: 1.15; opacity: 0; filter: blur(8px);
+  animation: introTextReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
+}
+
+.intro-tagline {
+  font-family: var(--font-body, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif);
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem); color: rgba(225, 235, 255, 0.85);
+  margin: 0; line-height: 1.4; opacity: 0; filter: blur(6px);
+  animation: introTextReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 2s forwards;
+}
+
+@keyframes introTextReveal {
+  0% { opacity: 0; filter: blur(8px); transform: translateY(5px); }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+.intro-skip-hint {
+  position: absolute; bottom: 1.6vh; left: 0; width: 100%; text-align: center;
+  font-size: 0.78rem; color: rgba(255, 255, 255, 0.5); letter-spacing: 0.06em;
+  text-transform: uppercase; pointer-events: none; z-index: 3; opacity: 0;
+  animation: introHintFadeIn 0.8s ease 2s forwards;
+}
+@keyframes introHintFadeIn { 0% { opacity: 0; } 100% { opacity: 0.8; } }
+
+@media (max-height: 540px) {
+  .intro-video-wrap { width: min(44vh, 44vmin, 200px); height: min(44vh, 44vmin, 200px); }
+  .intro-text { bottom: 2.8vh; }
+  .intro-title { font-size: 1.25rem; margin: 0 0 0.15rem; }
+  .intro-tagline { font-size: 0.82rem; }
+  .intro-skip-hint { bottom: 0.6vh; font-size: 0.65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.intro-on { overflow: visible !important; }
+  #intro, html.intro-on #intro { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+}

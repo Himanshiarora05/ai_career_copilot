@@ -1,0 +1,20 @@
+VIKRAM SINGH
+Chandigarh, Punjab | vikram.singh.dev@example.com | +91 98760 12399
+GitHub: github.com/vikramsingh-dev | LinkedIn: linkedin.com/in/vikram-singh-dev
+
+SUMMARY
+Expert full-stack and cloud engineer, skilled in AI, DevOps and data engineering.
+
+SKILLS
+Python, Java, Go, Rust, React, Angular, Vue, Node.js, Spring Boot, Kafka, Spark, Airflow, Kubernetes, Terraform, AWS, GCP, Azure, TensorFlow, PyTorch, LLMs, Blockchain
+
+EXPERIENCE
+Software Developer, Zenith Infotech | Jan 2024 - Present
+- Fixed bugs in a Java Spring Boot application.
+- Helped the team with deployments to AWS.
+
+Intern, Orbit Labs | Jun 2023 - Dec 2023
+- Built a small React page for an internal tool.
+
+EDUCATION
+B.Tech Computer Science, 2020 - 2024, 7.2 CGPA

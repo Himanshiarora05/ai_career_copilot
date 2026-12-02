@@ -1,0 +1,23 @@
+NEHA IYER
+Chennai, Tamil Nadu | neha.iyer.analytics@example.com | +91 90030 55671
+LinkedIn: www.linkedin.com/in/neha-iyer-analytics
+
+SUMMARY
+Chartered accountant moving into data analytics after completing self-study and two portfolio projects.
+
+EXPERIENCE
+Senior Associate, Audit and Assurance, Ramanathan and Co | Apr 2019 - Aug 2025
+- Audited financial statements for 30 mid-size clients.
+- Built Excel models with pivot tables and VLOOKUP to reconcile ledgers, saving 6 hours per audit.
+- Trained 4 junior staff on audit documentation.
+
+PROJECTS
+Retail Sales Dashboard (Sep 2025 - Oct 2025): cleaned a 50,000 row sales dataset with Python (pandas) and built a Power BI dashboard showing revenue by region.
+SQL Practice: wrote 60 queries on a sample orders database using joins and window functions.
+
+EDUCATION
+Chartered Accountancy (ICAI), 2019
+B.Com, 2013 - 2016
+
+SKILLS
+Excel, Power BI, SQL, Python, pandas, financial reporting, auditing

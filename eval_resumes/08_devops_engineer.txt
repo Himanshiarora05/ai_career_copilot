@@ -1,0 +1,22 @@
+KARTHIK NAIR
+Thiruvananthapuram, Kerala | karthik.nair.ops@example.com | +91 98950 22417
+LinkedIn: linkedin.com/in/karthik-nair-ops
+
+SUMMARY
+DevOps engineer with 4 years of experience automating infrastructure and deployments.
+
+EXPERIENCE
+DevOps Engineer, StreamCore Systems | Feb 2022 - Present
+- Moved 14 services from virtual machines to Kubernetes on AWS EKS, cutting infrastructure cost by 30%.
+- Wrote Terraform modules for networking and databases, so a new environment is ready in 20 minutes.
+- Set up Prometheus and Grafana alerts that reduced mean time to detect incidents from 25 to 6 minutes.
+- Maintained Jenkins pipelines for 20 repositories.
+
+Systems Administrator, NetBridge Services | Jul 2020 - Jan 2022
+- Managed 40 Linux servers and wrote Bash scripts for backups and log rotation.
+
+EDUCATION
+B.Tech Electronics and Communication, 2016 - 2020
+
+SKILLS
+AWS, Kubernetes, Docker, Terraform, Jenkins, Prometheus, Grafana, Linux, Bash, Python

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Best-fit Roles — AI Career Copilot{% endblock %}
+
+{% block content %}
+<h2>Best-fit roles</h2>
+{% if goal %}<p class="text-secondary">Your stated goal: <strong>{{ goal }}</strong></p>{% endif %}
+
+{% if data.error %}
+<div class="card callout-error">
+  <p>Could not score roles: {{ data.error }}</p>
+</div>
+{% elif not data.roles %}
+<div class="card">
+  <p class="text-muted">No roles could be scored. Try again in a moment.</p>
+</div>
+{% else %}
+  {% for r in data.roles %}
+  <div class="card">
+    <div class="flex align-center gap-sm flex-wrap" style="margin-bottom:0.5rem;">
+      <h3 style="margin:0;">{{ r.title }}</h3>
+      {% set s = r.fit_score %}
+      <span class="score-badge {% if s >= 70 %}score-high{% elif s >= 45 %}score-mid{% else %}score-low{% endif %}">
+        {{ s }}/100
+      </span>
+    </div>
+    <p class="text-secondary">{{ r.why }}</p>
+    {% if r.missing_skills %}
+    <p><strong>To work on:</strong>
+      {% for skill in r.missing_skills %}
+      <span class="chip chip-missing">{{ skill }}</span>
+      {% endfor %}
+    </p>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% endif %}
+
+<a href="/history" class="btn btn-quiet btn-sm">← Back to history</a>
+
+{% endblock %}

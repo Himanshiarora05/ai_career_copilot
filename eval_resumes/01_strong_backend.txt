@@ -1,0 +1,26 @@
+AARAV MEHTA
+Pune, Maharashtra | aarav.mehta.dev@example.com | +91 98200 11122
+LinkedIn: linkedin.com/in/aarav-mehta-dev | GitHub: github.com/aaravmehta-dev
+
+SUMMARY
+Backend engineer with 3 years of experience building REST APIs and data pipelines in Python and Go.
+
+EXPERIENCE
+Software Engineer, Finlytics Pvt Ltd | Jul 2023 - Present
+- Built a payments reconciliation service in Python (FastAPI) handling 40,000 transactions per day.
+- Reduced average API latency from 420 ms to 180 ms by adding Redis caching and query indexing in PostgreSQL.
+- Wrote Docker images and GitHub Actions pipelines that cut deployment time from 25 to 8 minutes.
+- Designed a message queue workflow with RabbitMQ to retry failed webhook deliveries.
+
+Backend Intern, CloudNest Technologies | Jan 2023 - Jun 2023
+- Developed 12 REST endpoints in Flask for an inventory dashboard.
+- Wrote unit tests with pytest, raising coverage from 52% to 81%.
+
+PROJECTS
+URL Shortener - Go, PostgreSQL: supports 1,000 requests per second in local load tests.
+
+EDUCATION
+B.Tech Computer Science, 2019 - 2023, CGPA 8.4
+
+SKILLS
+Python, Go, FastAPI, Flask, PostgreSQL, Redis, RabbitMQ, Docker, GitHub Actions, pytest, REST APIs

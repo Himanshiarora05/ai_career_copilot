@@ -1,0 +1,4 @@
+{# Include this inside {% block background %} on any page that should have the animated background. #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/blackhole.css') }}">
+<div class="bh-bg" data-blackhole data-preset="glacier" aria-hidden="true"><canvas></canvas></div>
+<script src="{{ url_for('static', filename='js/blackhole.js') }}" defer></script>

@@ -1,0 +1,22 @@
+ISHITA RAO
+Bengaluru, Karnataka | ishita.rao.data@example.com | +91 80123 45678
+LinkedIn: linkedin.com/in/ishita-rao-data | Portfolio: ishitarao.dev
+
+SUMMARY
+Data analyst with 2.5 years of experience turning product and marketing data into decisions.
+
+EXPERIENCE
+Data Analyst, ShopSphere Retail | Mar 2024 - Present
+- Wrote SQL queries on a 20 million row orders table to track weekly retention, which guided a loyalty program that raised repeat purchases by 9%.
+- Built 6 Tableau dashboards used daily by the marketing and operations teams.
+- Ran A/B tests on checkout page changes and reported results with confidence intervals.
+- Automated a weekly report in Python (pandas), saving 5 hours per week.
+
+Business Analyst Intern, Brightline Media | Jun 2023 - Dec 2023
+- Cleaned survey data from 8,000 respondents and presented findings to leadership.
+
+EDUCATION
+B.Sc Statistics, 2020 - 2023, 8.9 CGPA
+
+SKILLS
+SQL, Python, pandas, NumPy, Tableau, Excel, A/B testing, statistics, data cleaning

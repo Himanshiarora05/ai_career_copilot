@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Resume Improvements — AI Career Copilot{% endblock %}
+
+{% block content %}
+<h2>Resume improvements</h2>
+<p class="text-secondary">Target role: <strong>{{ goal }}</strong> &middot; from report #{{ report_id }}</p>
+
+{% if tips.error %}
+<div class="card callout-error">
+  <p><strong>Error:</strong> {{ tips.error }}</p>
+</div>
+{% else %}
+
+  {% for t in tips.get("rewrites", []) %}
+  <div class="card">
+    <span class="label-before">Before</span>
+    <p class="text-before">{{ t.original }}</p>
+
+    <span class="label-after">After</span>
+    <p class="text-after">{{ t.improved }}</p>
+
+    <p class="text-secondary mt-sm"><em>Why: {{ t.why }}</em></p>
+
+    {% if t.get("unsupported") %}
+    <div class="callout-warn">
+      <strong>Not found in your resume:</strong> {{ t.unsupported|join(", ") }}.
+      Remove or confirm before using.
+    </div>
+    {% else %}
+    <p class="text-success text-sm">No unsupported facts detected (heuristic check).</p>
+    {% endif %}
+  </div>
+  {% else %}
+  <div class="card">
+    <p class="text-muted">No suggestions were returned. Try again in a moment.</p>
+  </div>
+  {% endfor %}
+
+  {% if tips.get("keywords") %}
+  <div class="card">
+    <h3>Keywords to add <span class="text-muted text-sm">(only if they are true for you)</span></h3>
+    <ul>
+      {% for k in tips.keywords %}<li>{{ k }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="card callout-warn">
+    <strong>Before you copy these:</strong> replace any placeholders like
+    [X%] with your real numbers, and keep only changes that are accurate.
+  </div>
+
+{% endif %}
+
+<a href="/history" class="btn btn-quiet btn-sm">← Back to history</a>
+
+{% endblock %}

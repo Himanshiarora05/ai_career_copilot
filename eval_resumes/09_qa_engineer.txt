@@ -1,0 +1,21 @@
+POOJA SHARMA
+Noida, Uttar Pradesh | pooja.sharma.qa@example.com | +91 98110 40923
+LinkedIn: linkedin.com/in/pooja-sharma-qa
+
+SUMMARY
+QA engineer with 3 years of experience in manual and automated testing of web applications.
+
+EXPERIENCE
+QA Engineer, Tradewind Software | Sep 2023 - Present
+- Wrote 120 automated UI tests with Selenium and Python, covering the main booking flow.
+- Reported and tracked 200+ defects in Jira, with clear steps to reproduce.
+- Added API tests with Postman collections that run in the CI pipeline.
+
+Test Analyst, Kiwi Solutions | Jun 2022 - Aug 2023
+- Executed manual regression suites before each release and prepared test reports.
+
+EDUCATION
+BCA, 2019 - 2022, 7.9 CGPA
+
+SKILLS
+Selenium, Python, Postman, Jira, manual testing, test planning, SQL basics

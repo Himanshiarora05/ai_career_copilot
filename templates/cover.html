@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Cover Letter — AI Career Copilot{% endblock %}
+
+{% block content %}
+<h2>Cover letter</h2>
+<p class="text-secondary">Target role: <strong>{{ goal }}</strong> &middot; from report #{{ report_id }}</p>
+
+<div class="card">
+  <form method="POST" id="cover-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="text" name="company" placeholder="Company name (optional)" value="{{ company }}">
+    <textarea name="jd" placeholder="Paste the job description (optional — gives better results)"></textarea>
+    <button type="submit" id="cover-btn" class="btn" style="margin-top:1rem;">Generate cover letter</button>
+  </form>
+</div>
+
+{% if letter %}
+  {% if letter.error %}
+  <div class="card callout-error">
+    <p><strong>Error:</strong> {{ letter.error }}</p>
+  </div>
+  {% elif letter.letter %}
+  <div class="card">
+    <h3>Your cover letter</h3>
+    <pre id="letter-text">{{ letter.letter }}</pre>
+
+    {% if letter.get("unsupported") %}
+    <div class="callout-warn" style="margin-top:1rem;">
+      <strong>Not found in your resume:</strong> {{ letter.unsupported|join(", ") }}.
+      Remove or confirm before sending.
+    </div>
+    {% else %}
+    <p class="text-success text-sm mt-sm">No unsupported facts detected (heuristic check).</p>
+    {% endif %}
+
+    <button type="button" id="copy-btn" class="btn btn-quiet btn-sm" style="margin-top:0.9rem;">Copy to clipboard</button>
+  </div>
+
+  <div class="card callout-warn">
+    <strong>Before you send it:</strong> read it carefully, fill in any
+    [placeholders], and remove anything that isn't accurate.
+  </div>
+  {% else %}
+  <div class="card">
+    <p class="text-muted">No letter was returned. Please try again.</p>
+  </div>
+  {% endif %}
+{% endif %}
+
+<a href="/history" class="btn btn-quiet btn-sm">← Back to history</a>
+
+<script>
+  var form = document.getElementById("cover-form");
+  var btn  = document.getElementById("cover-btn");
+  form.addEventListener("submit", function () {
+    btn.disabled = true;
+    btn.textContent = "Writing… this can take a moment";
+  });
+  window.addEventListener("pageshow", function () {
+    btn.disabled = false;
+    btn.textContent = "Generate cover letter";
+  });
+
+  var copyBtn = document.getElementById("copy-btn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = document.getElementById("letter-text").innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        copyBtn.textContent = "Copied!";
+        setTimeout(function () { copyBtn.textContent = "Copy to clipboard"; }, 2000);
+      });
+    });
+  }
+</script>
+{% endblock %}

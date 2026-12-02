@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Reset Password — AI Career Copilot{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+
+  <div class="auth-pitch">
+    <h1>Choose a<br>new password.</h1>
+    <p>Use at least 6 characters. Your old password will stop working immediately.</p>
+  </div>
+
+  <div class="auth-panel glass">
+    {% if invalid %}
+      <h2>Link expired</h2>
+      <p class="auth-sub">This reset link is invalid or has expired.</p>
+      <p class="switch-auth"><a href="/forgot">Request a new link</a></p>
+    {% else %}
+      <h2>Choose a new password</h2>
+      <p class="auth-sub">Enter and confirm your new password below.</p>
+
+      {% if error %}
+      <p class="form-error">{{ error }}</p>
+      {% endif %}
+
+      <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="password" name="password" placeholder="New password" required autocomplete="new-password">
+        <input type="password" name="confirm" placeholder="Confirm new password" required autocomplete="new-password">
+        <button type="submit" class="btn">Reset password</button>
+      </form>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

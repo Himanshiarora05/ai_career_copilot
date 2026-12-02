@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AI Career Copilot{% endblock %}
+
+{% block content %}
+<h2>Welcome, {{ user }}</h2>
+
+<div class="card">
+  <h3>Resume Analyser</h3>
+  <form method="POST" enctype="multipart/form-data" id="analyse-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <textarea name="resume" placeholder="Paste your resume text here (optional if uploading a file)"></textarea>
+
+    <label for="file-upload" class="file-dropzone">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <span id="file-label">Upload PDF or DOCX — or drag &amp; drop</span>
+    </label>
+    <input type="file" name="file" id="file-upload" class="visually-hidden" accept=".pdf,.docx"
+           onchange="document.getElementById('file-label').textContent = this.files[0] ? this.files[0].name : 'Upload PDF or DOCX — or drag & drop'">
+
+    <input type="text" name="role" placeholder="Target role (e.g. Backend Engineer)" required style="margin-top:0.75rem;">
+
+    <label style="display:flex; align-items:center; gap:0.5rem; margin-top:0.9rem; color:var(--text-secondary); font-size:0.875rem;">
+      <input type="checkbox" name="range" id="range-box">
+      Show confidence range (slower — runs the analysis 3 times)
+    </label>
+
+    <p class="text-sm text-muted mt-sm">Emails, phone numbers and links are removed before analysis.</p>
+
+    <button type="submit" id="analyse-btn" class="btn" style="margin-top:1.1rem;">Analyse</button>
+  </form>
+</div>
+
+{% if result and result.error %}
+<div class="card callout-error">
+  <p><strong>Error:</strong> {{ result.error }}</p>
+</div>
+
+{% elif result %}
+<div class="card">
+  <h3>
+    Match score &nbsp;
+    {% set s = result.get("score", 0) %}
+    <span class="score-badge {% if s >= 70 %}score-high{% elif s >= 45 %}score-mid{% else %}score-low{% endif %}">
+      {{ s }}/100
+    </span>
+    {% if result.get("score_min") is not none %}
+    <span class="text-sm text-muted">
+      &nbsp;(range {{ result.score_min }}–{{ result.score_max }}, confidence: {{ result.confidence }})
+    </span>
+    {% endif %}
+  </h3>
+  <p class="text-secondary">{{ result.get("score_reason", "") }}</p>
+  <hr>
+
+  <h3>Skills</h3>
+  <ul>
+    {% for s in result.get("skills", []) %}<li>{{ s }}</li>{% endfor %}
+  </ul>
+
+  {% if result.get("skill_evidence") %}
+  <h3>Skills with evidence</h3>
+  <ul>
+    {% for e in result.skill_evidence %}
+    <li>
+      <strong>{{ e.get("skill", "") }}</strong>:
+      {% if e.get("verified") %}
+        <mark class="evidence">"{{ e.get("evidence", "") }}"</mark>
+      {% else %}
+        <em>"{{ e.get("evidence", "") }}"</em>
+        <span class="text-muted text-sm">(quote could not be verified)</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if result.get("unsupported_claims") %}
+  <div class="callout-warn mt-md">
+    <h3 style="margin-top:0;">Unsupported claims</h3>
+    <p>Listed on your resume but not backed by any experience. Add proof or remove them.</p>
+    <ul>
+      {% for s in result.unsupported_claims %}
+      <li><span class="chip chip-unsupported">{{ s }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <h3>Missing Skills</h3>
+  <ul>
+    {% for s in result.get("missing_skills", []) %}
+    <li><span class="chip chip-missing">{{ s }}</span></li>
+    {% endfor %}
+  </ul>
+
+  <h3>Roadmap</h3>
+  <ul>
+    {% for s in result.get("roadmap", []) %}<li>{{ s }}</li>{% endfor %}
+  </ul>
+
+  <h3>Interview Questions</h3>
+  <ul>
+    {% for s in result.get("interview_questions", []) %}<li>{{ s }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<script>
+  var form = document.getElementById("analyse-form");
+  var btn  = document.getElementById("analyse-btn");
+
+  form.addEventListener("submit", function () {
+    btn.disabled = true;
+    var box = document.getElementById("range-box");
+    btn.textContent = (box && box.checked)
+        ? "Analysing 3 times… up to 2 minutes"
+        : "Analysing… this can take up to a minute";
+  });
+
+  window.addEventListener("pageshow", function () {
+    btn.disabled = false;
+    btn.textContent = "Analyse";
+  });
+</script>
+{% endblock %}

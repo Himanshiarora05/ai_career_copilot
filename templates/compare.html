@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Compare Reports — AI Career Copilot{% endblock %}
+
+{% block content %}
+<h2>Compare reports</h2>
+
+<div class="compare-grid">
+  {% for r in [a, b] %}
+  <div class="card">
+    <p class="text-muted text-sm">Report #{{ r.id }}</p>
+    <p class="text-secondary">{{ r.goal }}</p>
+    {% set s = r.score if r.score is not none else none %}
+    {% if s is not none %}
+    <span class="score-badge {% if s >= 70 %}score-high{% elif s >= 45 %}score-mid{% else %}score-low{% endif %}" style="font-size:1.1rem; padding:0.3rem 0.9rem;">
+      {{ s }}/100
+    </span>
+    {% else %}
+    <span class="score-badge score-low">–/100</span>
+    {% endif %}
+    <p class="text-secondary mt-sm"><em>{{ r.data.get("score_reason", "") }}</em></p>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>
+    {% if delta is none %}
+      Score change: not available
+    {% elif delta > 0 %}
+      Score change: <span class="text-success">+{{ delta }} (improved)</span>
+    {% elif delta < 0 %}
+      Score change: <span class="text-error">{{ delta }} (dropped)</span>
+    {% else %}
+      Score change: no change
+    {% endif %}
+  </h3>
+  <p class="text-muted text-sm">
+    Tip: this works best when you compare two analyses for the <em>same role</em>,
+    before and after improving your resume.
+  </p>
+</div>
+
+<div class="card">
+  <h3>What changed (Report #{{ b.id }} vs #{{ a.id }})</h3>
+
+  <h4>Skills gained</h4>
+  <ul>{% for s in diff.new_skills %}<li>{{ s }}</li>{% else %}<li class="text-muted">None</li>{% endfor %}</ul>
+
+  <h4>Gaps closed</h4>
+  <ul>{% for s in diff.closed_gaps %}<li>{{ s }}</li>{% else %}<li class="text-muted">None</li>{% endfor %}</ul>
+
+  <h4>New gaps</h4>
+  <ul>{% for s in diff.new_gaps %}<li>{{ s }}</li>{% else %}<li class="text-muted">None</li>{% endfor %}</ul>
+
+  <h4>Skills no longer listed</h4>
+  <ul>{% for s in diff.lost_skills %}<li>{{ s }}</li>{% else %}<li class="text-muted">None</li>{% endfor %}</ul>
+</div>
+
+<a href="/history" class="btn btn-quiet btn-sm">← Back to history</a>
+
+{% endblock %}

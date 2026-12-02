@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Forgot Password — AI Career Copilot{% endblock %}
+
+{% block content %}
+<div class="auth-split">
+
+  <div class="auth-pitch">
+    <h1>Reset your<br>password.</h1>
+    <p>Enter your email and we'll generate a secure reset link for you.</p>
+  </div>
+
+  <div class="auth-panel glass">
+    <h2>Forgot password</h2>
+    <p class="auth-sub">Enter your email and we'll create a reset link.</p>
+
+    {% if message %}
+    <p class="form-success">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="email" name="email" placeholder="Email address" required autocomplete="email">
+      <button type="submit" class="btn">Create reset link</button>
+    </form>
+
+    <p class="switch-auth"><a href="/login">Back to login</a></p>
+  </div>
+
+</div>
+{% endblock %}

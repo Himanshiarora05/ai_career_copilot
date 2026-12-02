@@ -1,0 +1,13 @@
+resume,goal,quote,type
+eval_resumes\01_strong_backend.txt,Backend Engineer,Reduced average API latency ... by adding Redis caching and query indexing in PostgreSQL.,paraphrase (0.79)
+eval_resumes\01_strong_backend.txt,Backend Engineer,Reduced average API latency ... by adding Redis caching and query indexing in PostgreSQL.,paraphrase (0.79)
+eval_resumes\01_strong_backend.txt,Data Analyst,Reduced average API latency ... query indexing in PostgreSQL.,paraphrase (0.70)
+eval_resumes\01_strong_backend.txt,Data Analyst,Reduced average API latency ... by adding Redis caching and query indexing in PostgreSQL.,paraphrase (0.79)
+eval_resumes\06_fresher_fullstack_projects.txt,Backend Engineer,Campus Events App ... MongoDB,paraphrase (0.81)
+eval_resumes\06_fresher_fullstack_projects.txt,Backend Engineer,Campus Events App (Jan 2025 - Apr 2025) - ... MongoDB,near-copy (0.87)
+eval_resumes\07_ml_engineer.txt,Data Analyst,SKILLS ... SQL,paraphrase (0.58)
+eval_resumes\07_ml_engineer.txt,Data Analyst,SKILLS ... scikit-learn,paraphrase (0.63)
+eval_resumes\07_ml_engineer.txt,Data Analyst,SKILLS ... SQL ...,paraphrase (0.58)
+eval_resumes\08_devops_engineer.txt,Backend Engineer,Moved 14 services ... on AWS EKS,paraphrase (0.70)
+eval_resumes\08_devops_engineer.txt,Backend Engineer,Moved 14 services ... to Kubernetes on AWS EKS,paraphrase (0.72)
+eval_resumes\08_devops_engineer.txt,Backend Engineer,Moved 14 services ... on AWS EKS,paraphrase (0.70)

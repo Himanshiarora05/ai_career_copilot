@@ -1,0 +1,21 @@
+ANANYA KRISHNAN
+Hyderabad, Telangana | ananya.krishnan.ml@example.com | +91 99480 66120
+LinkedIn: linkedin.com/in/ananya-krishnan-ml | GitHub: github.com/ananyak-ml
+
+SUMMARY
+Machine learning engineer with 2 years of experience in NLP and model deployment.
+
+EXPERIENCE
+ML Engineer, Textwise AI | Aug 2024 - Present
+- Fine-tuned a DistilBERT classifier for support ticket routing, reaching 91% accuracy on a held-out set.
+- Deployed the model as a FastAPI service on AWS with Docker, serving 5,000 requests per day.
+- Built an evaluation script that tracks precision and recall for each class after every retrain.
+
+Research Assistant, IIIT Hyderabad | Jan 2024 - Jul 2024
+- Trained and compared 4 text classification models in PyTorch for a low-resource language dataset.
+
+EDUCATION
+M.Tech Artificial Intelligence, 2022 - 2024, 8.7 CGPA
+
+SKILLS
+Python, PyTorch, scikit-learn, Hugging Face Transformers, FastAPI, Docker, AWS, SQL, NLP

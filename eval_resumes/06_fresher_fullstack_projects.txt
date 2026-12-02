@@ -1,0 +1,26 @@
+DEV MALHOTRA
+Jaipur, Rajasthan | dev.malhotra.codes@example.com | +91 96940 77012
+GitHub: github.com/devmalhotra-codes | LinkedIn: linkedin.com/in/dev-malhotra-codes
+
+SUMMARY
+Final-year student building full-stack web apps with React and Node.js.
+
+PROJECTS
+Campus Events App (Jan 2025 - Apr 2025) - React, Node.js, Express, MongoDB
+- Built login, event creation and RSVP features used by 300 students at my college.
+- Added real-time seat updates using Socket.io.
+- Deployed on Render with a CI check on every push.
+
+Expense Tracker (Aug 2024 - Oct 2024) - React, Chart.js
+- Built charts showing monthly spending by category.
+
+EXPERIENCE
+Web Development Intern, Pixelwave Studio | Jun 2025 - Aug 2025
+- Fixed 15 UI bugs in a React storefront and improved mobile layout.
+- Wrote 3 REST endpoints in Express for a contact form.
+
+EDUCATION
+B.Tech Information Technology, 2022 - 2026, CGPA 8.1
+
+SKILLS
+JavaScript, React, Node.js, Express, MongoDB, Socket.io, HTML, CSS, Git

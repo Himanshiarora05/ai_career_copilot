@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}History — AI Career Copilot{% endblock %}
+
+{% block content %}
+<h2>Your History</h2>
+
+{% if not reports %}
+<div class="card">
+  <div class="empty-state">
+    <span class="empty-state-icon">📋</span>
+    <h3>No analyses yet</h3>
+    <p>Run your first resume analysis to see your results, track progress, and get improvement tips.</p>
+    <a href="{{ url_for('dashboard') }}" class="btn">Analyse a resume</a>
+  </div>
+</div>
+{% endif %}
+
+{% if reports|length >= 2 %}
+<div class="card">
+  <h3>Compare two reports</h3>
+  <form method="GET" action="/compare" class="flex flex-wrap gap-sm align-center">
+    <label style="margin:0; color:var(--text-secondary); font-size:0.875rem;">Before:</label>
+    <select name="a" required>
+      {% for r in reports %}
+      <option value="{{ r.id }}" {% if loop.index == 2 %}selected{% endif %}>#{{ r.id }} · {{ r.goal }} ({{ r.score if r.score is not none else "–" }})</option>
+      {% endfor %}
+    </select>
+    <label style="margin:0; color:var(--text-secondary); font-size:0.875rem;">After:</label>
+    <select name="b" required>
+      {% for r in reports %}
+      <option value="{{ r.id }}" {% if loop.index == 1 %}selected{% endif %}>#{{ r.id }} · {{ r.goal }} ({{ r.score if r.score is not none else "–" }})</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-quiet btn-sm" style="margin:0;">Compare</button>
+  </form>
+</div>
+{% endif %}
+
+{% if chart_data|length >= 1 %}
+<div class="card">
+  <h3>Score progress</h3>
+  <div id="score-stage" style="display:flex; justify-content:center; padding:22px 16px; background:#08101a; border:1px solid rgba(140,170,230,.12); border-radius:28px; overflow:hidden;"></div>
+  <p id="score-empty" class="text-secondary" style="text-align:center; padding:1.5rem 1rem;" hidden>
+    Run a second analysis for the same role to see your trend.<br><br>
+    <a class="btn btn-sm" href="{{ url_for('dashboard') }}">Analyse a resume</a>
+  </p>
+</div>
+<script>window.CHART_DATA = {{ chart_data|tojson }};</script>
+<script src="{{ url_for('static', filename='js/peak-chart.js') }}"></script>
+<script src="{{ url_for('static', filename='js/history-chart.js') }}"></script>
+{% endif %}
+
+{% for r in reports %}
+<div class="card">
+  <div class="flex align-center gap-sm flex-wrap" style="margin-bottom:0.5rem;">
+    <strong>Report #{{ r.id }}</strong>
+    <span class="text-muted">·</span>
+    <span class="text-secondary">{{ r.goal }}</span>
+    {% if r.score is not none %}
+    {% set s = r.score %}
+    <span class="score-badge {% if s >= 70 %}score-high{% elif s >= 45 %}score-mid{% else %}score-low{% endif %}">
+      {{ s }}/100
+    </span>
+    {% endif %}
+  </div>
+
+  <p class="text-sm text-muted">{{ r.resume[:150] }}…</p>
+
+  <details>
+    <summary>View full analysis</summary>
+
+    {% if r.result.get("score_reason") %}
+    <p class="text-secondary mt-sm"><em>{{ r.result.score_reason }}</em></p>
+    {% endif %}
+
+    {% if r.result.get("score_min") is not none %}
+    <p class="text-sm text-muted">
+      Score range: {{ r.result.score_min }}–{{ r.result.score_max }}
+      (confidence: {{ r.result.confidence }})
+    </p>
+    {% endif %}
+
+    <h3>Skills</h3>
+    <ul>
+      {% for s in r.result.get("skills", []) %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+
+    {% if r.result.get("skill_evidence", []) %}
+    <h3>Skills with Evidence</h3>
+    <ul>
+      {% for item in r.result.get("skill_evidence", []) %}
+      <li>
+        <strong>{{ item.skill }}</strong>:
+        {% if item.verified %}
+          <mark class="evidence">"{{ item.evidence }}"</mark>
+        {% else %}
+          <em>"{{ item.evidence }}"</em>
+          <span class="text-muted text-sm">(unverified)</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if r.result.get("unsupported_claims", []) %}
+    <h3>Unsupported Claims</h3>
+    <ul>
+      {% for skill in r.result.get("unsupported_claims", []) %}
+      <li><span class="chip chip-unsupported">{{ skill }}</span></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h3>Missing Skills</h3>
+    <ul>
+      {% for s in r.result.get("missing_skills", []) %}
+      <li><span class="chip chip-missing">{{ s }}</span></li>
+      {% endfor %}
+    </ul>
+
+    <h3>Roadmap</h3>
+    <ul>
+      {% for s in r.result.get("roadmap", []) %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+
+    <h3>Interview Questions</h3>
+    <ul>
+      {% for s in r.result.get("interview_questions", []) %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </details>
+
+  <div class="report-actions">
+    <a href="/report/{{ r.id }}/pdf" class="btn btn-quiet btn-sm">Download PDF</a>
+
+    <form method="POST" action="/report/{{ r.id }}/improve" class="inline-form"
+          onsubmit="this.querySelector('button').disabled=true; this.querySelector('button').textContent='Working...';">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-sm">Improve resume</button>
+    </form>
+
+    <a href="/report/{{ r.id }}/cover" class="btn btn-quiet btn-sm">Cover letter</a>
+
+    <form method="POST" action="/report/{{ r.id }}/roles" class="inline-form"
+          onsubmit="this.querySelector('button').disabled=true; this.querySelector('button').textContent='Working...';">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-quiet btn-sm">Best-fit roles</button>
+    </form>
+
+    <form method="POST" action="/delete/{{ r.id }}" class="inline-form"
+          onsubmit="return confirm('Delete this report? This cannot be undone.');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+{% endblock %}

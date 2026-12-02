@@ -1,0 +1,20 @@
+ROHAN VERMA
+Lucknow, Uttar Pradesh | rohan.verma.student@example.com | 9876501234
+GitHub: github.com/rohanverma-student
+
+OBJECTIVE
+Looking for a job in software where I can learn and grow.
+
+EDUCATION
+B.Sc Information Technology, 2022 - 2025, 61%
+
+PROJECTS
+Library Management System - made a library project using Python and MySQL.
+Calculator App - made a calculator using Python.
+
+SKILLS
+Python, MySQL, HTML, basic Java
+
+EXPERIENCE
+Summer Training, Local Computer Institute | Jun 2024 - Jul 2024
+- Attended Python training sessions.
